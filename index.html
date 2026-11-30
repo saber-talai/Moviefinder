@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MovieFinder">
+<meta name="theme-color" content="#1c0a14">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACH0lEQVR42u3dwY3CMBRFUcdilXWWpJrsUgJ1pAzqoITsUk0aoQGEAIGdb85tAGHOPAtGzHTnfkjSo7IjEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BITgkOASH4BAcgkPH6lTxsfdp9gK80ritVR63K//PeJiIoiSTEajCp1duObAINyGZDBNSEwcZQU/VW1nVw2E24p5tJoMP14rgUAgc7pToN4vlEByCQ3AIDsEhOASH4IjX7er1huOpD0TgMCFwmBA4EIHDLQOHCYHDhMBhQuBABA65ZeAwIXAgAodbBg4TAgcicLhl4DAhcJgQOPQ3EwIHInC4ZeAwIamNP2/dbJfFcqhlGZYDCziwcK2QYTmwsBxkWA4s4MDCtUKG5cACDiyW5HsrIsNyYAEHFq4VMiwHFpaDDMuBBRxYuFbIsBxYWA4y5N2K4BAcgkNwCA7BITgExxuN2+p8C/S7c7YcgkNHw+FmiXunlFgOPuKerWtFVXEYj6Cnmpt5JmR8ve7cDyWf1T7NXtooP2a54edGRrDlsCKBfqJq4pB3K4JDcAgOCQ7BoeS7sqnqxyeNfcRnOQSH4BAcgkNw6Jj5rawsh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ4JDcOiD7kw/d9Q7K89eAAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACH0lEQVR42u3dwY3CMBRFUcdilXWWpJrsUgJ1pAzqoITsUk0aoQGEAIGdb85tAGHOPAtGzHTnfkjSo7IjEByCQ3AIDsEhOASH4BAcgkOCQ3AIDsEhOASH4BAcgkNwSHAIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BITgkOASH4BAcgkPH6lTxsfdp9gK80ritVR63K//PeJiIoiSTEajCp1duObAINyGZDBNSEwcZQU/VW1nVw2E24p5tJoMP14rgUAgc7pToN4vlEByCQ3AIDsEhOASH4IjX7er1huOpD0TgMCFwmBA4EIHDLQOHCYHDhMBhQuBABA65ZeAwIXAgAodbBg4TAgcicLhl4DAhcJgQOPQ3EwIHInC4ZeAwIamNP2/dbJfFcqhlGZYDCziwcK2QYTmwsBxkWA4s4MDCtUKG5cACDiyW5HsrIsNyYAEHFq4VMiwHFpaDDMuBBRxYuFbIsBxYWA4y5N2K4BAcgkNwCA7BITgExxuN2+p8C/S7c7YcgkNHw+FmiXunlFgOPuKerWtFVXEYj6Cnmpt5JmR8ve7cDyWf1T7NXtooP2a54edGRrDlsCKBfqJq4pB3K4JDcAgOCQ7BoeS7sqnqxyeNfcRnOQSH4BAcgkNw6Jj5rawsh+AQHIJDcAgOwSE4BIfgkOAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ4JDcOiD7kw/d9Q7K89eAAAAAElFTkSuQmCC">
+<title>MovieFinder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c0a14;--panel:#2a1220;--line:#3d1d2f;--ink:#fff3ea;--muted:#c9aebb;--accent:#ff4d5e;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(76px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{padding:18px max(4vw,16px) 8px}
+h1{font:700 clamp(30px,6vw,44px)/1.05 Fraunces,Georgia,serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:15px}
+.search{display:flex;gap:8px}
+.search input,.linkbox input{flex:1;height:48px;border-radius:var(--r);border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
+.btn{height:48px;padding:0 18px;border-radius:var(--r);border:0;background:var(--accent);color:#fff;font-weight:600;white-space:nowrap}
+.btn.ghost{background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:transparent;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+main{padding:8px max(4vw,16px) 24px}
+.status{color:var(--muted);font-size:14px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px 12px}
+.card{border:0;background:none;padding:0;text-align:left}
+.poster{aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:var(--panel);display:grid;place-items:center;color:var(--muted)}
+.poster img{width:100%;height:100%;object-fit:cover;display:block}
+.card b{display:block;font-weight:600;font-size:14px;line-height:1.3;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card span{font-size:13px;color:var(--muted)}
+.empty{grid-column:1/-1;padding:48px 8px;text-align:center;color:var(--muted)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:rgba(28,10,20,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;height:60px;border:0;background:none;color:var(--muted);font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+nav button.on{color:var(--accent)}
+nav svg{width:22px;height:22px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:min(680px,100vw);max-width:100vw;max-height:100dvh;border-radius:18px}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+@media(max-width:600px){dialog{width:100vw;height:100dvh;border-radius:0;margin:0}}
+.dhead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+.dhead strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x{height:44px;min-width:44px;border-radius:22px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-weight:600}
+.dbody{padding:0 16px 32px}
+.hero{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:end;margin-bottom:16px}
+.hero h2{font:700 26px/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+.meta{color:var(--muted);font-size:14px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.desc{color:#ead7df;white-space:pre-line}
+.msg{color:#ff9aa4;font-size:14px}
+video{width:100%;background:#000;display:block;max-height:70dvh}
+.ptools{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px}
+.ptools a{color:var(--muted);font-size:14px;align-self:center}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.note{color:var(--muted);font-size:14px;max-width:62ch}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Tonight's picture</h1>
+  <p class="sub" id="subtitle">Thousands of free, public‑domain films from the Internet Archive.</p>
+  <form class="search" id="searchForm">
+    <input id="q" type="search" placeholder="Title, actor, genre…" enterkeyhint="search" autocomplete="off" aria-label="Search movies">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <div class="chips" id="chips"></div>
+</header>
+
+<main>
+  <section id="tab-discover">
+    <div class="status" id="status"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <section id="tab-saved" hidden>
+    <div class="grid" id="savedGrid"></div>
+  </section>
+  <section id="tab-link" hidden>
+    <form class="linkbox" id="linkForm">
+      <input id="linkUrl" type="url" placeholder="https://…/video.mp4 or .m3u8" aria-label="Video link" autocomplete="off">
+      <button class="btn" type="submit">Play</button>
+    </form>
+    <p class="note">Paste a direct link to an MP4 or HLS (.m3u8) video that you have the right to watch, such as your own media server, a free film or a class recording. It plays here with AirPlay to your TV.</p>
+  </section>
+</main>
+
+<nav>
+  <button data-tab="discover" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 12h18"/></svg>Movies</button>
+  <button data-tab="saved"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Saved</button>
+  <button data-tab="link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Play link</button>
+</nav>
+
+<dialog id="detail">
+  <div class="dhead"><strong id="dTitleBar"></strong><button class="x" data-close>Close</button></div>
+  <div class="dbody" id="dBody"></div>
+</dialog>
+
+<dialog id="player">
+  <div class="dhead"><strong id="pTitle"></strong><button class="x" data-close>Close</button></div>
+  <video id="video" controls playsinline x-webkit-airplay="allow" preload="metadata"></video>
+  <div class="ptools">
+    <button class="btn ghost" id="airplay" hidden>AirPlay to TV</button>
+    <a id="rawLink" href="#" target="_blank" rel="noopener">Open video file</a>
+  </div>
+</dialog>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const str = v => Array.isArray(v) ? v.join(', ') : (v == null ? '' : String(v));
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} }
+};
+const GENRES = [
+  ['Popular', ''], ['Film noir', 'subject:(film noir)'], ['Horror', 'subject:(horror)'],
+  ['Comedy', 'subject:(comedy)'], ['Western', 'subject:(western)'], ['Sci‑fi', 'subject:(science fiction)'],
+  ['Silent', 'subject:(silent)'], ['Drama', 'subject:(drama)'], ['Mystery', 'subject:(mystery)'], ['War', 'subject:(war)']
+];
+let activeGenre = 0, results = [], current = null, currentUrl = null;
+
+// ---- network: fetch, with JSONP fallback if CORS is refused
+function jsonp(url) {
+  return new Promise((res, rej) => {
+    const cb = 'mf' + Math.random().toString(36).slice(2), s = document.createElement('script');
+    const done = () => { delete window[cb]; s.remove(); clearTimeout(t) };
+    const t = setTimeout(() => { done(); rej(new Error('Timed out')) }, 15000);
+    window[cb] = d => { done(); res(d) };
+    s.onerror = () => { done(); rej(new Error('Network error')) };
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+async function getJSON(url) {
+  try { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return await r.json() }
+  catch (e) { return jsonp(url) }
+}
+function searchURL(q) {
+  const base = 'mediatype:(movies) AND collection:(feature_films)';
+  const p = new URLSearchParams();
+  p.set('q', q ? `(${q}) AND ${base}` : base);
+  ['identifier', 'title', 'year', 'description', 'runtime'].forEach(f => p.append('fl[]', f));
+  p.set('sort[]', 'downloads desc'); p.set('rows', '60'); p.set('output', 'json');
+  return 'https://archive.org/advancedsearch.php?' + p;
+}
+const thumb = id => 'https://archive.org/services/img/' + encodeURIComponent(id);
+const toMovie = d => ({ id: str(d.identifier), title: str(d.title) || str(d.identifier), year: str(d.year), runtime: str(d.runtime), description: str(d.description) });
+
+// ---- rendering
+function cardHTML(m) {
+  return `<button class="card" data-id="${esc(m.id)}"><div class="poster"><img loading="lazy" alt="" src="${esc(thumb(m.id))}" onerror="this.remove()"></div><b>${esc(m.title)}</b><span>${esc(m.year)}</span></button>`;
+}
+function renderChips() {
+  $('#chips').innerHTML = GENRES.map((g, i) => `<button class="chip${i === activeGenre ? ' on' : ''}" data-g="${i}">${esc(g[0])}</button>`).join('');
+}
+async function runSearch() {
+  const text = $('#q').value.trim(), genre = GENRES[activeGenre][1];
+  const q = [text, genre].filter(Boolean).join(' AND ');
+  $('#status').textContent = 'Searching…';
+  $('#grid').innerHTML = '';
+  try {
+    const data = await getJSON(searchURL(q));
+    results = (data.response?.docs || []).map(toMovie);
+    $('#status').textContent = results.length ? `${results.length} films${text ? ` for “${text}”` : ''}` : '';
+    $('#grid').innerHTML = results.length ? results.map(cardHTML).join('') : `<div class="empty">No films found. Try another title or genre.</div>`;
+  } catch (e) {
+    $('#status').textContent = '';
+    $('#grid').innerHTML = `<div class="empty">Couldn't reach the Internet Archive (${esc(e.message)}).<br><br>If you opened this file inside the Claude app or the Files app, that preview blocks internet access. Open the page from its web address in Safari instead, for example after uploading it to GitHub Pages.</div>`;
+  }
+}
+function renderSaved() {
+  const saved = store.get('mf-saved', []);
+  $('#savedGrid').innerHTML = saved.length ? saved.map(cardHTML).join('') : `<div class="empty">Films you save show up here.</div>`;
+}
+const isSaved = id => store.get('mf-saved', []).some(m => m.id === id);
+function toggleSave(m) {
+  let saved = store.get('mf-saved', []);
+  saved = isSaved(m.id) ? saved.filter(x => x.id !== m.id) : [{ id: m.id, title: m.title, year: m.year, runtime: m.runtime, description: m.description }, ...saved];
+  store.set('mf-saved', saved);
+  renderSaved();
+}
+const plain = html => new DOMParser().parseFromString(html || '', 'text/html').body.textContent.trim();
+
+// ---- detail sheet
+async function openDetail(m) {
+  current = m; currentUrl = null;
+  $('#dTitleBar').textContent = m.title;
+  const desc = plain(m.description);
+  $('#dBody').innerHTML = `
+    <div class="hero"><div class="poster"><img alt="" src="${esc(thumb(m.id))}" onerror="this.remove()"></div>
+      <div><h2>${esc(m.title)}</h2><div class="meta">${esc([m.year, m.runtime].filter(Boolean).join(' · '))}</div></div></div>
+    <div class="actions">
+      <button class="btn" id="playBtn" disabled>Finding video…</button>
+      <button class="btn ghost" id="saveBtn">${isSaved(m.id) ? 'Saved ✓' : 'Save'}</button>
+      <a class="btn ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://archive.org/details/${esc(encodeURIComponent(m.id))}" target="_blank" rel="noopener">Archive page</a>
+    </div>
+    <p class="msg" id="dMsg"></p>
+    <p class="desc">${esc(desc)}</p>`;
+  $('#detail').showModal();
+  $('#saveBtn').onclick = () => { toggleSave(m); $('#saveBtn').textContent = isSaved(m.id) ? 'Saved ✓' : 'Save' };
+  $('#playBtn').onclick = () => currentUrl && openPlayer(currentUrl, m.title);
+  try {
+    const meta = await getJSON('https://archive.org/metadata/' + encodeURIComponent(m.id));
+    if (current !== m) return;
+    const mp4 = (meta.files || []).filter(f => /\.mp4$/i.test(f.name));
+    const best = mp4.find(f => /h\.264/i.test(f.format || '')) || mp4.find(f => /mpeg4/i.test(f.format || '')) || mp4[0];
+    if (best) {
+      currentUrl = `https://archive.org/download/${encodeURIComponent(m.id)}/${best.name.split('/').map(encodeURIComponent).join('/')}`;
+      $('#playBtn').disabled = false; $('#playBtn').textContent = '▶ Play';
+    } else {
+      $('#playBtn').textContent = 'No video'; $('#dMsg').textContent = 'This title has no streamable MP4 file.';
+    }
+  } catch (e) {
+    $('#playBtn').textContent = 'Unavailable'; $('#dMsg').textContent = "Couldn't load the video details. Try again in a moment.";
+  }
+}
+
+// ---- player
+const video = $('#video');
+function openPlayer(url, title) {
+  if ($('#detail').open) $('#detail').close();
+  $('#pTitle').textContent = title || 'Video';
+  $('#rawLink').href = url;
+  video.src = url;
+  $('#player').showModal();
+  const p = video.play(); if (p && p.catch) p.catch(() => {});
+}
+if (window.WebKitPlaybackTargetAvailabilityEvent) {
+  video.addEventListener('webkitplaybacktargetavailabilitychanged', e => { $('#airplay').hidden = e.availability !== 'available' });
+  $('#airplay').onclick = () => video.webkitShowPlaybackTargetPicker();
+}
+$('#player').addEventListener('close', () => { video.pause(); video.removeAttribute('src'); video.load() });
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+
+// ---- tabs
+const HEAD = {
+  discover: ["Tonight's picture", 'Thousands of free, public‑domain films from the Internet Archive.'],
+  saved: ['Saved films', 'Your list, kept on this device.'],
+  link: ['Play a link', 'Watch any direct video link and send it to your TV.']
+};
+function showTab(t) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  ['discover', 'saved', 'link'].forEach(n => $('#tab-' + n).hidden = n !== t);
+  $('#searchForm').hidden = $('#chips').hidden = t !== 'discover';
+  $('#title').textContent = HEAD[t][0]; $('#subtitle').textContent = HEAD[t][1];
+  if (t === 'saved') renderSaved();
+  store.set('mf-tab', t);
+  scrollTo(0, 0);
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+// ---- events
+$('#searchForm').onsubmit = e => { e.preventDefault(); $('#q').blur(); runSearch() };
+$('#chips').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; activeGenre = +c.dataset.g; renderChips(); runSearch() };
+const openFrom = list => e => {
+  const c = e.target.closest('.card'); if (!c) return;
+  const m = list().find(x => x.id === c.dataset.id); if (m) openDetail(m);
+};
+$('#grid').onclick = openFrom(() => results);
+$('#savedGrid').onclick = openFrom(() => store.get('mf-saved', []));
+$('#linkForm').onsubmit = e => {
+  e.preventDefault();
+  const u = $('#linkUrl').value.trim();
+  if (/^https?:\/\//i.test(u)) openPlayer(u, u.split('/').pop().split('?')[0]);
+};
+
+renderChips();
+runSearch();
+showTab(store.get('mf-tab', 'discover'));
+}
+</script>
+</body>
+</html>
